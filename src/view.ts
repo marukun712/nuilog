@@ -6,6 +6,7 @@ import {
 	LogIn,
 	LogOut,
 	Plus,
+	UserPlus,
 	X,
 } from "lucide";
 import { blobUrl, type NuiRecord } from "./api";
@@ -23,7 +24,7 @@ let loadingCount = 0;
 
 export function renderIcons() {
 	createIcons({
-		icons: { Check, HeartPlus, LoaderCircle, LogIn, LogOut, Plus, X },
+		icons: { Check, HeartPlus, LoaderCircle, LogIn, LogOut, Plus, UserPlus, X },
 	});
 }
 

@@ -21,9 +21,10 @@ import {
 	nuiName,
 	photoInput,
 	preview,
+	signupButton,
 } from "./dom";
 import { emojiPicker, pickEmojis } from "./emoji";
-import { login, logout, restore } from "./oauth";
+import { login, logout, restore, signup } from "./oauth";
 import { renderIcons, renderLogs, renderNuis, withLoading } from "./view";
 
 let agent: OAuthUserAgent | undefined;
@@ -85,6 +86,10 @@ loginForm.addEventListener("submit", async (event) => {
 		return;
 	}
 	await withLoading("ログイン中", login(handle));
+});
+
+signupButton.addEventListener("click", async () => {
+	await withLoading("移動中", signup());
 });
 
 logoutButton.addEventListener("click", async () => {

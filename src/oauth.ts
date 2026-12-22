@@ -50,6 +50,16 @@ export async function login(handle: ActorIdentifier) {
 	location.assign(url);
 }
 
+export async function signup() {
+	const url = await createAuthorizationUrl({
+		target: { type: "pds", serviceUrl: "https://bsky.social" },
+		scope,
+		prompt: "create",
+	});
+	await new Promise((resolve) => setTimeout(resolve, 200));
+	location.assign(url);
+}
+
 export async function restore(): Promise<OAuthUserAgent | undefined> {
 	const params = new URLSearchParams(location.hash.slice(1));
 	if (params.has("state")) {

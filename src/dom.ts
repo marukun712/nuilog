@@ -7,6 +7,7 @@ function getElement<T extends HTMLElement>(id: string, type: new () => T): T {
 }
 
 export const loginForm = getElement("login", HTMLFormElement);
+export const signupButton = getElement("signup", HTMLButtonElement);
 export const logoutButton = getElement("logout", HTMLButtonElement);
 export const app = getElement("app", HTMLElement);
 export const nuisNav = getElement("nuis", HTMLElement);
