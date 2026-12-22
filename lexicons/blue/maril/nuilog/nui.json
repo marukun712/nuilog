@@ -1,0 +1,29 @@
+{
+	"lexicon": 1,
+	"id": "blue.maril.nuilog.nui",
+	"defs": {
+		"main": {
+			"type": "record",
+			"key": "tid",
+			"record": {
+				"type": "object",
+				"required": ["name", "icon", "createdAt"],
+				"properties": {
+					"name": {
+						"type": "string",
+						"maxLength": 640,
+						"maxGraphemes": 64
+					},
+					"icon": {
+						"type": "blob",
+						"accept": ["image/*"]
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "datetime"
+					}
+				}
+			}
+		}
+	}
+}

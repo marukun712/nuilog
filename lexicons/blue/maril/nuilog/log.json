@@ -1,0 +1,38 @@
+{
+	"lexicon": 1,
+	"id": "blue.maril.nuilog.log",
+	"defs": {
+		"main": {
+			"type": "record",
+			"key": "tid",
+			"record": {
+				"type": "object",
+				"required": ["nui", "image", "emojis", "createdAt"],
+				"properties": {
+					"nui": {
+						"type": "ref",
+						"ref": "com.atproto.repo.strongRef"
+					},
+					"image": {
+						"type": "blob",
+						"accept": ["image/*"]
+					},
+					"emojis": {
+						"type": "array",
+						"minLength": 1,
+						"maxLength": 5,
+						"items": {
+							"type": "string",
+							"maxLength": 64,
+							"maxGraphemes": 1
+						}
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "datetime"
+					}
+				}
+			}
+		}
+	}
+}

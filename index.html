@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nuilog</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body class="doodle">
+  <main>
+    <header>
+      <h1>nuilog</h1>
+      <button type="button" id="logout" title="ログアウト" hidden><i data-lucide="log-out"></i></button>
+    </header>
+
+    <form id="login" hidden>
+      <p>ログイン</p>
+      <input name="handle" placeholder="handleを入力" autocomplete="username" required />
+      <button type="submit"><i data-lucide="log-in"></i> ログイン</button>
+    </form>
+
+    <section id="app" hidden>
+      <nav id="nuis"></nav>
+      <p id="empty" hidden>ぬいを追加しましょう！</p>
+      <div id="logs"></div>
+      <button type="button" id="add-log" title="ログを追加"><i data-lucide="plus"></i></button>
+    </section>
+  </main>
+
+  <input id="photo" type="file" accept="image/*" hidden />
+
+  <dialog id="emoji-dialog">
+    <form method="dialog">
+      <img id="preview" alt="" />
+      <input id="emoji" required placeholder="絵文字(最大5つ)" autocomplete="off" />
+      <menu>
+        <button type="submit" value="cancel" formnovalidate title="やめる"><i data-lucide="x"></i></button>
+        <button type="submit" value="ok" title="完了"><i data-lucide="check"></i></button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="nui-dialog">
+    <form method="dialog">
+      <label>名前 <input id="nui-name" required /></label>
+      <label>アイコン <input id="nui-icon" type="file" accept="image/*" required /></label>
+      <menu>
+        <button type="submit" value="cancel" formnovalidate title="やめる"><i data-lucide="x"></i></button>
+        <button type="submit" value="ok" title="追加"><i data-lucide="check"></i></button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+
+</html>

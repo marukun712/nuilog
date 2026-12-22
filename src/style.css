@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Short+Stack&display=swap");
+@import "doodle.css/doodle.css";
+
+body {
+	font-family: "Short Stack", cursive;
+	margin: 0;
+}
+
+main {
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 1em;
+}
+
+header,
+menu,
+#nuis {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0;
+}
+
+header {
+	justify-content: space-between;
+}
+
+menu {
+	justify-content: flex-end;
+}
+
+#nuis {
+	overflow-x: auto;
+}
+
+#nuis img {
+	width: 2em;
+	height: 2em;
+	object-fit: cover;
+	vertical-align: middle;
+}
+
+#nuis [aria-pressed="false"] {
+	opacity: 0.5;
+}
+
+#logs {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+	gap: 1em;
+	margin-top: 1em;
+}
+
+#logs img,
+#preview {
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+}
+
+#add-log {
+	position: fixed;
+	right: 1.5em;
+	bottom: 1.5em;
+}
+
+dialog {
+	background-color: #fdf7f1;
+	border: none;
+	max-width: 360px;
+}
+
+#emoji {
+	width: 100%;
+	font-size: 1.5em;
+}
+
+svg {
+	vertical-align: middle;
+}
+
+figure {
+	margin: 0;
+}
+
+emoji-picker {
+	width: 100%;
+}

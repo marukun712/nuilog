@@ -1,0 +1,28 @@
+{
+	"name": "nuilog",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "bun --hot index.ts",
+		"build": "bun build ./index.html --outdir dist --minify && cp public/oauth-client-metadata.json dist/",
+		"typecheck": "bun check"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^7"
+	},
+	"dependencies": {
+		"@atcute/atproto": "^5.0.0",
+		"@atcute/client": "^6.0.0",
+		"@atcute/identity-resolver": "^3.0.1",
+		"@atcute/lexicons": "^3.0.1",
+		"@atcute/oauth-browser-client": "^7.0.0",
+		"doodle.css": "^0.0.2",
+		"emoji-picker-element": "^1.30.2",
+		"lucide": "^1.94.0"
+	}
+}
