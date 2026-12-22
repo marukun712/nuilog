@@ -5,7 +5,7 @@
 	"private": true,
 	"scripts": {
 		"dev": "bun --hot index.ts",
-		"build": "bun build ./index.html --outdir dist --minify && cp public/oauth-client-metadata.json dist/",
+		"build": "bun build ./index.html --outdir dist --minify && cp public/oauth-client-metadata.json public/ogp.png dist/",
 		"typecheck": "bun check"
 	},
 	"devDependencies": {
