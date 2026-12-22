@@ -22,9 +22,7 @@
 						"minLength": 1,
 						"maxLength": 5,
 						"items": {
-							"type": "string",
-							"maxLength": 64,
-							"maxGraphemes": 1
+							"type": "string"
 						}
 					},
 					"createdAt": {

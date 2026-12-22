@@ -23,14 +23,14 @@ import {
 } from "./dom";
 import { emojiPicker, pickEmojis } from "./emoji";
 import { login, logout, restore } from "./oauth";
-import { renderIcons, renderLogs, renderNuis } from "./view";
+import { renderIcons, renderLogs, renderNuis, withLoading } from "./view";
 
 let agent: OAuthUserAgent | undefined;
 let nuis: NuiRecord[] = [];
 let selectedUri = "";
 
 async function loadNuis() {
-	nuis = await listNuis();
+	nuis = await withLoading("読み込み中", listNuis());
 	if (!nuis.some((nui) => nui.uri === selectedUri)) {
 		selectedUri = nuis[0]?.uri ?? "";
 	}
@@ -43,7 +43,7 @@ function showNuis() {
 }
 
 async function loadLogs() {
-	renderLogs(await listLogs(selectedUri));
+	renderLogs(await withLoading("読み込み中", listLogs(selectedUri)));
 }
 
 function selectNui(nui: NuiRecord) {
@@ -72,12 +72,12 @@ loginForm.addEventListener("submit", async (event) => {
 		alert("ハンドルが正しくありません");
 		return;
 	}
-	await login(handle);
+	await withLoading("ログイン中", login(handle));
 });
 
 logoutButton.addEventListener("click", async () => {
 	if (agent) {
-		await logout(agent);
+		await withLoading("ログアウト中", logout(agent));
 	}
 	location.reload();
 });
@@ -127,7 +127,7 @@ emojiDialog.addEventListener("close", async () => {
 	}
 	addLogButton.disabled = true;
 	try {
-		await createLog(nui, file, emojis);
+		await withLoading("保存中", createLog(nui, file, emojis));
 		await loadLogs();
 	} finally {
 		addLogButton.disabled = false;
@@ -140,13 +140,13 @@ nuiDialog.addEventListener("close", async () => {
 	if (nuiDialog.returnValue !== "ok" || !file || !name) {
 		return;
 	}
-	selectedUri = await createNui(name, file);
+	selectedUri = await withLoading("保存中", createNui(name, file));
 	await loadNuis();
 });
 
 async function start() {
 	renderIcons();
-	agent = await restore();
+	agent = await withLoading("ログイン中", restore());
 	if (!agent) {
 		loginForm.hidden = false;
 		return;

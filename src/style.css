@@ -33,6 +33,10 @@ menu {
 	overflow-x: auto;
 }
 
+img:not([src]) {
+	background-color: #efe6dc;
+}
+
 #nuis img {
 	width: 2em;
 	height: 2em;
@@ -85,4 +89,14 @@ figure {
 
 emoji-picker {
 	width: 100%;
+}
+
+#loading svg {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
 }

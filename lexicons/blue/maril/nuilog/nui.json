@@ -10,9 +10,7 @@
 				"required": ["name", "icon", "createdAt"],
 				"properties": {
 					"name": {
-						"type": "string",
-						"maxLength": 640,
-						"maxGraphemes": 64
+						"type": "string"
 					},
 					"icon": {
 						"type": "blob",

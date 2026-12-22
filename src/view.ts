@@ -1,10 +1,42 @@
-import { Check, createIcons, HeartPlus, LogIn, LogOut, Plus, X } from "lucide";
+import {
+	Check,
+	createIcons,
+	HeartPlus,
+	LoaderCircle,
+	LogIn,
+	LogOut,
+	Plus,
+	X,
+} from "lucide";
 import { blobUrl, type NuiRecord } from "./api";
-import { addLogButton, emptyText, logsDiv, nuisNav } from "./dom";
+import {
+	addLogButton,
+	emptyText,
+	loading,
+	loadingText,
+	logsDiv,
+	nuisNav,
+} from "./dom";
 import type { Log } from "./lexicons";
 
+let loadingCount = 0;
+
 export function renderIcons() {
-	createIcons({ icons: { Check, HeartPlus, LogIn, LogOut, Plus, X } });
+	createIcons({
+		icons: { Check, HeartPlus, LoaderCircle, LogIn, LogOut, Plus, X },
+	});
+}
+
+export async function withLoading<T>(label: string, task: Promise<T>) {
+	loadingCount++;
+	loadingText.textContent = label;
+	loading.hidden = false;
+	try {
+		return await task;
+	} finally {
+		loadingCount--;
+		loading.hidden = loadingCount === 0;
+	}
 }
 
 export function renderNuis(
