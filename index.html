@@ -27,7 +27,6 @@
       <p>nuilogは、ぬいぐるみとの毎日を写真と絵文字で残す小さな日記です。</p>
       <ul>
         <li>nuilogはAtmosphereという仕組みの上で動いています。</li>
-        <li>記録はnuilogではなく、あなたのAtmosphereアカウントのデータ置き場に保存されます。</li>
       </ul>
       <p>Atmosphereのアカウントを持っている方は、handleでログインできます。</p>
       <input name="handle" placeholder="handleを入力" autocomplete="username" required />
@@ -64,6 +63,15 @@
         <button type="submit" value="cancel" formnovalidate title="やめる"><i data-lucide="x"></i></button>
         <button type="submit" value="ok" title="追加"><i data-lucide="check"></i></button>
       </menu>
+    </form>
+  </dialog>
+
+  <dialog id="image-dialog">
+    <form method="dialog">
+      <menu>
+        <button type="submit" title="閉じる"><i data-lucide="x"></i></button>
+      </menu>
+      <img id="full-image" alt="" />
     </form>
   </dialog>
 

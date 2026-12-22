@@ -21,5 +21,7 @@ export const emojiInput = getElement("emoji", HTMLInputElement);
 export const nuiDialog = getElement("nui-dialog", HTMLDialogElement);
 export const nuiName = getElement("nui-name", HTMLInputElement);
 export const nuiIcon = getElement("nui-icon", HTMLInputElement);
+export const imageDialog = getElement("image-dialog", HTMLDialogElement);
+export const fullImage = getElement("full-image", HTMLImageElement);
 export const loading = getElement("loading", HTMLSpanElement);
 export const loadingText = getElement("loading-text", HTMLSpanElement);

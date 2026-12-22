@@ -106,6 +106,18 @@ dialog menu {
 	font-size: 1.5em;
 }
 
+#logs h1 {
+	margin: 0.25em 0 0;
+}
+
+#image-dialog {
+	max-width: 500px;
+}
+
+#full-image {
+	width: 100%;
+}
+
 svg {
 	vertical-align: middle;
 }

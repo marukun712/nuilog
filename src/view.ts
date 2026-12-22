@@ -13,6 +13,8 @@ import { blobUrl, type NuiRecord } from "./api";
 import {
 	addLogButton,
 	emptyText,
+	fullImage,
+	imageDialog,
 	loading,
 	loadingText,
 	logsDiv,
@@ -80,9 +82,13 @@ export function renderLogs(logs: Log[]) {
 		const image = document.createElement("img");
 		image.alt = "";
 		blobUrl(log.image).then((url) => (image.src = url));
-		const caption = document.createElement("figcaption");
-		caption.textContent = log.emojis.join(" ");
-		figure.append(image, caption);
+		image.addEventListener("click", () => {
+			fullImage.src = image.src;
+			imageDialog.showModal();
+		});
+		const emojis = document.createElement("h1");
+		emojis.textContent = log.emojis.join(" ");
+		figure.append(image, emojis);
 		logsDiv.append(figure);
 	}
 }
