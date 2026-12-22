@@ -43,7 +43,7 @@ export function renderNuis(
 	nuis: NuiRecord[],
 	selectedUri: string,
 	onSelect: (nui: NuiRecord) => void,
-	onAdd: () => void,
+	onAdd?: () => void,
 ) {
 	nuisNav.replaceChildren();
 	for (const nui of nuis) {
@@ -58,15 +58,17 @@ export function renderNuis(
 		nuisNav.append(button);
 	}
 
-	const addButton = document.createElement("button");
-	addButton.type = "button";
-	addButton.title = "ぬいを追加";
-	addButton.innerHTML = '<i data-lucide="heart-plus"></i>';
-	addButton.addEventListener("click", onAdd);
-	nuisNav.append(addButton);
+	if (onAdd) {
+		const addButton = document.createElement("button");
+		addButton.type = "button";
+		addButton.title = "ぬいを追加";
+		addButton.innerHTML = '<i data-lucide="heart-plus"></i>';
+		addButton.addEventListener("click", onAdd);
+		nuisNav.append(addButton);
+	}
 
-	emptyText.hidden = nuis.length > 0;
-	addLogButton.hidden = nuis.length === 0;
+	emptyText.hidden = nuis.length > 0 || !onAdd;
+	addLogButton.hidden = nuis.length === 0 || !onAdd;
 	renderIcons();
 }
 

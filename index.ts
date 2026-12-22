@@ -5,6 +5,7 @@ const server = Bun.serve({
 	port: 3000,
 	routes: {
 		"/": index,
+		"/:handle": index,
 		"/oauth-client-metadata.json": Bun.file(
 			"./public/oauth-client-metadata.json",
 		),

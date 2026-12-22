@@ -1,9 +1,10 @@
 import type {} from "@atcute/atproto";
-import { Client, ok } from "@atcute/client";
+import { Client, ok, simpleFetchHandler } from "@atcute/client";
 import { type Blob as LexBlob, safeParse } from "@atcute/lexicons";
-import type { Did } from "@atcute/lexicons/syntax";
+import type { ActorIdentifier, Did } from "@atcute/lexicons/syntax";
 import type { OAuthUserAgent } from "@atcute/oauth-browser-client";
 import { type Log, logSchema, type Nui, nuiSchema } from "./lexicons";
+import { actorResolver } from "./oauth";
 
 export type NuiRecord = { uri: string; cid: string; value: Nui };
 
@@ -14,6 +15,12 @@ const blobUrls = new Map<string, string>();
 export function useAgent(agent: OAuthUserAgent) {
 	rpc = new Client({ handler: agent });
 	did = agent.sub;
+}
+
+export async function useActor(actor: ActorIdentifier) {
+	const resolved = await actorResolver.resolve(actor);
+	rpc = new Client({ handler: simpleFetchHandler({ service: resolved.pds }) });
+	did = resolved.did;
 }
 
 export async function blobUrl(blob: LexBlob): Promise<string> {

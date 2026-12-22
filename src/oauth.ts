@@ -24,19 +24,21 @@ const clientId =
 		? `http://localhost?redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent(scope)}`
 		: `${location.origin}/oauth-client-metadata.json`;
 
+export const actorResolver = new LocalActorResolver({
+	handleResolver: new XrpcHandleResolver({
+		serviceUrl: "https://public.api.bsky.app",
+	}),
+	didDocumentResolver: new CompositeDidDocumentResolver({
+		methods: {
+			plc: new PlcDidDocumentResolver(),
+			web: new WebDidDocumentResolver(),
+		},
+	}),
+});
+
 configureOAuth({
 	metadata: { client_id: clientId, redirect_uri: redirectUri },
-	identityResolver: new LocalActorResolver({
-		handleResolver: new XrpcHandleResolver({
-			serviceUrl: "https://public.api.bsky.app",
-		}),
-		didDocumentResolver: new CompositeDidDocumentResolver({
-			methods: {
-				plc: new PlcDidDocumentResolver(),
-				web: new WebDidDocumentResolver(),
-			},
-		}),
-	}),
+	identityResolver: actorResolver,
 });
 
 export async function login(handle: ActorIdentifier) {

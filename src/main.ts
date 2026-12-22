@@ -6,6 +6,7 @@ import {
 	listLogs,
 	listNuis,
 	type NuiRecord,
+	useActor,
 	useAgent,
 } from "./api";
 import {
@@ -28,9 +29,17 @@ import { renderIcons, renderLogs, renderNuis, withLoading } from "./view";
 let agent: OAuthUserAgent | undefined;
 let nuis: NuiRecord[] = [];
 let selectedUri = "";
+const pathHandle = decodeURIComponent(location.pathname.slice(1)).replace(
+	/^@/,
+	"",
+);
 
 async function loadNuis() {
 	nuis = await withLoading("読み込み中", listNuis());
+	if (!selectedUri) {
+		const name = new URLSearchParams(location.search).get("name");
+		selectedUri = nuis.find((nui) => nui.value.name === name)?.uri ?? "";
+	}
 	if (!nuis.some((nui) => nui.uri === selectedUri)) {
 		selectedUri = nuis[0]?.uri ?? "";
 	}
@@ -39,7 +48,12 @@ async function loadNuis() {
 }
 
 function showNuis() {
-	renderNuis(nuis, selectedUri, selectNui, openNuiDialog);
+	renderNuis(
+		nuis,
+		selectedUri,
+		selectNui,
+		pathHandle ? undefined : openNuiDialog,
+	);
 }
 
 async function loadLogs() {
@@ -146,6 +160,16 @@ nuiDialog.addEventListener("close", async () => {
 
 async function start() {
 	renderIcons();
+	if (pathHandle) {
+		if (!isActorIdentifier(pathHandle)) {
+			alert("ハンドルが正しくありません");
+			return;
+		}
+		await withLoading("読み込み中", useActor(pathHandle));
+		app.hidden = false;
+		await loadNuis();
+		return;
+	}
 	agent = await withLoading("ログイン中", restore());
 	if (!agent) {
 		loginForm.hidden = false;
