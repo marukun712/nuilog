@@ -82,9 +82,7 @@ export function renderLogs(logs: Log[]) {
 		blobUrl(log.image).then((url) => (image.src = url));
 		const caption = document.createElement("figcaption");
 		caption.textContent = log.emojis.join(" ");
-		const date = document.createElement("small");
-		date.textContent = new Date(log.createdAt).toLocaleString();
-		figure.append(image, caption, date);
+		figure.append(image, caption);
 		logsDiv.append(figure);
 	}
 }
